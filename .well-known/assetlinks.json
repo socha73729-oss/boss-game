@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.socha73729_oss.twa",
+        "sha256_cert_fingerprints": ["39:65:F4:9B:83:3D:4E:BE:89:A9:D5:C2:A0:D8:9B:27:32:57:BF:62:74:08:BF:F7:80:8A:F3:8A:07:87:07:E4"]
+      }
+    }]
