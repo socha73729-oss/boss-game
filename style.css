@@ -1,11 +1,11 @@
 * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
 body { background: #07090f; color: #fff; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
-#toast-container { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 6px; width: 90%; max-width: 360px; pointer-events: none; }
+#toast-container { position: fixed; top: 44px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 6px; width: 90%; max-width: 360px; pointer-events: none; }
 .toast { background: rgba(16, 22, 38, 0.94); backdrop-filter: blur(12px); border: 1px solid #06d6a0; color: #fff; padding: 10px 14px; border-radius: 14px; font-size: 13px; font-weight: 800; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.7); animation: toastIn 0.25s ease-out; }
 @keyframes toastIn { from { opacity: 0; transform: translateY(-15px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-.top-bar { background: rgba(14, 18, 30, 0.94); backdrop-filter: blur(14px); padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 6px; z-index: 20; }
+.top-bar { background: rgba(14, 18, 30, 0.94); backdrop-filter: blur(14px); padding: 38px 12px 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 6px; z-index: 20; }
 .money-row { display: flex; justify-content: space-between; align-items: center; }
 .money-box { font-size: 22px; font-weight: 900; background: linear-gradient(90deg, #ffd166, #fca311); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6)); }
 .top-right-group { display: flex; align-items: center; gap: 5px; }
@@ -39,7 +39,6 @@ body { background: #07090f; color: #fff; display: flex; flex-direction: column; 
 @keyframes pulseGlow { from { opacity: 0.4; } to { opacity: 1; } }
 .bg-vignette { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(7,9,15,0.5) 0%, rgba(7,9,15,0) 35%, rgba(7,9,15,0.85) 80%, rgba(7,9,15,0.98) 100%); z-index: 2; pointer-events: none; }
 
-/* Летающий дрон с бонусом и фоновые искры */
 .flying-bonus { position: absolute; top: 36%; left: -140px; z-index: 8; background: linear-gradient(135deg, #ffd166, #ff9f1c); color: #141824; border: 2px solid #fff; border-radius: 20px; padding: 8px 14px; font-size: 13px; font-weight: 900; box-shadow: 0 6px 20px rgba(255, 209, 102, 0.7); cursor: pointer; display: none; }
 .flying-bonus.fly { display: block; animation: flyAcross 7s linear forwards; }
 @keyframes flyAcross { 0% { left: -140px; transform: translateY(0); } 25% { transform: translateY(-18px); } 50% { transform: translateY(10px); } 75% { transform: translateY(-14px); } 100% { left: 110%; transform: translateY(0); } }
@@ -110,7 +109,7 @@ body { background: #07090f; color: #fff; display: flex; flex-direction: column; 
 .price-up { color: #06d6a0; font-weight: bold; }
 .price-down { color: #ef476f; font-weight: bold; }
 
-.nav-bar { background: rgba(14, 18, 30, 0.96); border-top: 1px solid rgba(255,255,255,0.1); display: flex; padding: 6px 4px; z-index: 20; }
+.nav-bar { background: rgba(14, 18, 30, 0.96); border-top: 1px solid rgba(255,255,255,0.1); display: flex; padding: 6px 4px 14px 4px; z-index: 20; }
 .nav-item { flex: 1; background: none; border: none; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; font-size: 11px; font-weight: 800; cursor: pointer; border-radius: 12px; }
 .nav-item.active { color: #ffd166; background: rgba(255, 209, 102, 0.1); }
 .nav-icon { font-size: 20px; }
