@@ -1,9 +1,18 @@
 {
   "name": "Путь Босса: Симулятор Жизни",
   "short_name": "Путь Босса",
+  "description": "Экономический кликер и симулятор жизни от новичка до олигарха.",
   "start_url": "index.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#07090f",
-  "theme_color": "#07090f"
+  "theme_color": "#07090f",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
