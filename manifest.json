@@ -1,0 +1,9 @@
+{
+  "name": "Путь Босса: Симулятор Жизни",
+  "short_name": "Путь Босса",
+  "start_url": "index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07090f",
+  "theme_color": "#07090f"
+}

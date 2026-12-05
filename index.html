@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07090f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <title>Путь Босса: Симулятор Жизни</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="overscroll-behavior: none;">
+  <div id="splash-screen" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#07090f;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.4s;">
+    <div style="font-size:54px;margin-bottom:10px;">👑</div>
+    <div style="font-size:26px;font-weight:900;color:#ffd166;letter-spacing:1px;">ПУТЬ БОССА</div>
+    <div style="font-size:12px;color:#94a3b8;margin-top:4px;">СИМУЛЯТОР ЖИЗНИ 2026</div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <div class="top-bar">
+    <div class="money-row">
+      <div class="money-box">💰 <span id="money">0</span> ₽</div>
+      <div class="top-right-group">
+        <div class="income-box">+<span id="income">0</span> ₽/с</div>
+        <button class="sound-btn" id="sound-btn" onclick="toggleSound()">🔊</button>
+        <button class="sound-btn" onclick="openDailyModal()">📅</button>
+        <button class="sound-btn" onclick="openStatsModal()">⚙️</button>
+      </div>
+    </div>
+
+    <div class="xp-row">
+      <div class="lvl-badge">Ур. <span id="lvl">1</span></div>
+      <div class="xp-wrap">
+        <div class="xp-fill" id="xp-bar"></div>
+        <div class="bar-text">⭐ Опыт: <span id="xp">0</span> / <span id="xp-max">100</span></div>
+      </div>
+    </div>
+
+    <div class="bars-row">
+      <div class="bar-wrap">
+        <div class="bar-fill health-fill" id="health-bar"></div>
+        <div class="bar-text">❤️ <span id="health">100</span>%</div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-fill mood-fill" id="mood-bar"></div>
+        <div class="bar-text">😊 <span id="mood">100</span>%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-area">
+    <div class="tab-page home-stage active" id="tab-home" onclick="tapScreen(event)">
+      <img id="char-img" class="full-bg-char idle-breathe" src="char1.jpg" alt="Сцена">
+      <div class="ambient-glow" id="ambient-glow"></div>
+      <div class="bg-vignette"></div>
+
+      <!-- Живые фоновые искорки и летающий бонус -->
+      <div id="ambient-particles"></div>
+      <button id="flying-bonus" class="flying-bonus" onclick="catchFlyingBonus(event)">🛸 Кэш-дрон!</button>
+
+      <div class="top-actions" onclick="event.stopPropagation()">
+        <div class="status-badge" id="status-text">🌱 Новичок</div>
+        <div style="display:flex; gap:6px;">
+          <button class="gift-btn" id="gift-btn" onclick="openWheelModal()">🎡 Колесо</button>
+          <button class="ad-btn" id="ad-boost-btn" onclick="watchAdBonus()">🎬 x2 Доход</button>
+        </div>
+      </div>
+
+      <div class="ai-assistant-row" onclick="event.stopPropagation()">
+        <button class="ai-bot-btn" onclick="askAiAdvisor()">🤖</button>
+        <div class="speech-bubble show" id="speech-bubble">Привет, Босс! Лови пролетающие дроны 🛸 и жми на меня за советом!</div>
+      </div>
+
+      <div class="bottom-hud" onclick="event.stopPropagation()">
+        <div class="combo-wrap" id="combo-wrap">
+          <div class="combo-fill" id="combo-bar"></div>
+          <div class="combo-text" id="combo-text">🔥 КОМБО x1.0</div>
+        </div>
+
+        <div class="event-alert" id="event-banner" onclick="openEventModal()">
+          <span>❗ Срочная ситуация!</span>
+          <span class="event-go">Решить →</span>
+        </div>
+
+        <div class="asset-tags">
+          <div class="asset-tag" id="tag-job">💼 Безработный</div>
+          <div class="asset-tag" id="tag-house">🏠 Коробка</div>
+          <div class="asset-tag" id="tag-car">👟 Пешком</div>
+        </div>
+
+        <button class="btn-work" id="work-btn" onclick="work(event)">🔨 ПОДРАБОТАТЬ (+<span id="click-val">10</span> ₽)</button>
+      </div>
+    </div>
+
+    <div class="tab-page" id="tab-jobs">
+      <div class="section-title">🤝 Связи и Отношения (Бонус к доходу)</div>
+      <div id="friends-list"></div>
+      <div class="section-title">🧠 Личные Навыки</div>
+      <div id="skills-list"></div>
+      <div class="section-title">💼 Карьерная лестница</div>
+      <div id="jobs-list"></div>
+    </div>
+
+    <div class="tab-page" id="tab-needs">
+      <div class="section-title">🍔 Еда (Здоровье)</div>
+      <div id="food-list"></div>
+      <div class="section-title">🎮 Отдых (Настроение)</div>
+      <div id="rest-list"></div>
+    </div>
+
+    <div class="tab-page" id="tab-assets">
+      <div class="section-title">🏠 Недвижимость и Бизнес</div>
+      <div id="house-list"></div>
+      <div class="section-title">🚗 Транспорт</div>
+      <div id="car-list"></div>
+    </div>
+
+    <div class="tab-page" id="tab-market">
+      <div class="section-title">👑 Престиж (Множитель: x<span id="prestige-mult">1</span>)</div>
+      <div id="prestige-box"></div>
+      <div class="section-title">📋 Ежедневные квесты</div>
+      <div id="quests-list"></div>
+      <div class="section-title">🔐 Мини-игра: Сейф Босса</div>
+      <div id="safe-box"></div>
+      <div class="section-title">📈 Биржа (Курс обновляется каждые 5с)</div>
+      <div id="stocks-list"></div>
+      <div class="section-title">🏆 Достижения и Награды</div>
+      <div id="ach-list"></div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-item active" onclick="switchTab('home', this)"><span class="nav-icon">🏠</span><span>Жизнь</span></button>
+    <button class="nav-item" onclick="switchTab('jobs', this)"><span class="nav-icon">💼</span><span>Карьера</span></button>
+    <button class="nav-item" onclick="switchTab('needs', this)"><span class="nav-icon">🍔</span><span>Быт</span></button>
+    <button class="nav-item" onclick="switchTab('assets', this)"><span class="nav-icon">🚗</span><span>Имущество</span></button>
+    <button class="nav-item" onclick="switchTab('market', this)"><span class="nav-icon">📈</span><span>Биржа</span></button>
+  </div>
+
+  <div class="modal-overlay" id="modal">
+    <div class="modal-box">
+      <div class="modal-title" id="modal-title">Событие</div>
+      <div class="modal-text" id="modal-text">Описание</div>
+      <div id="modal-choices"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="ui.js"></script>
+  <script src="features.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
